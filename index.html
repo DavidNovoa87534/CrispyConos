@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e63f83" />
+    <title>Crispy Conos | Arqueo de caja</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">C</div>
+        <div>
+          <p class="eyebrow">Crispy Conos</p>
+          <h1>Arqueo de caja</h1>
+        </div>
+        <div class="date-chip" id="today"></div>
+      </header>
+
+      <section class="intro" aria-labelledby="intro-title">
+        <div>
+          <p class="section-kicker">Cierre rápido</p>
+          <h2 id="intro-title">Cuenta tu caja, sin cálculos manuales</h2>
+          <p>Ingresa las unidades. Los subtotales y el resumen se actualizan al instante.</p>
+        </div>
+        <button class="text-button" type="button" id="clear-all">Limpiar arqueo</button>
+      </section>
+
+      <section class="quick-total" aria-label="Total general">
+        <span>Total general</span>
+        <strong id="top-grand-total">$0</strong>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel cash-panel" aria-labelledby="cash-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Conteo físico</p>
+              <h2 id="cash-heading">Efectivo</h2>
+            </div>
+            <span class="live-dot">En vivo</span>
+          </div>
+
+          <div class="denomination-groups">
+            <section aria-labelledby="bills-heading">
+              <div class="group-title">
+                <h3 id="bills-heading">Billetes</h3>
+                <strong id="bills-total">$0</strong>
+              </div>
+              <div class="money-list money-grid" id="bills-list"></div>
+            </section>
+            <section aria-labelledby="coins-heading">
+              <div class="group-title">
+                <h3 id="coins-heading">Monedas</h3>
+                <strong id="coins-total">$0</strong>
+              </div>
+              <div class="money-list money-grid" id="coins-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="panel entries-panel" aria-labelledby="deposits-heading">
+          <div class="panel-heading compact">
+            <div>
+              <p class="section-kicker">Por equipo</p>
+              <h2 id="deposits-heading">Consignaciones</h2>
+            </div>
+            <strong class="panel-total" id="deposits-total">$0</strong>
+          </div>
+          <p class="helper">Registra el valor consignado por cada punto.</p>
+          <div class="employee-list" id="deposits-list"></div>
+        </section>
+
+        <section class="panel entries-panel" aria-labelledby="sales-heading">
+          <div class="panel-heading compact">
+            <div>
+              <p class="section-kicker">Referencia del día</p>
+              <h2 id="sales-heading">Ventas</h2>
+            </div>
+            <strong class="panel-total" id="sales-total">$0</strong>
+          </div>
+          <p class="helper">Ingresa el total de ventas reportado por cada punto.</p>
+          <div class="employee-list" id="sales-list"></div>
+        </section>
+
+        <aside class="panel summary-panel" aria-labelledby="summary-heading">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Consolidado</p>
+              <h2 id="summary-heading">Resumen de arqueo</h2>
+            </div>
+          </div>
+          <dl class="summary-list">
+            <div><dt>Billetes</dt><dd id="summary-bills">$0</dd></div>
+            <div><dt>Monedas</dt><dd id="summary-coins">$0</dd></div>
+            <div><dt>Efectivo</dt><dd id="summary-cash">$0</dd></div>
+            <div><dt>Consignaciones</dt><dd id="summary-deposits">$0</dd></div>
+            <div><dt>Ventas</dt><dd id="summary-sales">$0</dd></div>
+          </dl>
+          <div class="grand-total">
+            <span>Total general</span>
+            <strong id="grand-total">$0</strong>
+            <small>Efectivo + consignaciones</small>
+          </div>
+          <p class="sales-note" id="sales-note">Ventas informadas: $0</p>
+        </aside>
+      </div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
