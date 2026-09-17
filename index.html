@@ -9,23 +9,13 @@
   </head>
   <body>
     <main class="app-shell">
-      <header class="topbar">
-        <div class="brand-mark" aria-hidden="true">C</div>
-        <div>
-          <p class="eyebrow">Crispy Conos</p>
-          <h1>Arqueo de caja</h1>
-        </div>
+      <header class="action-bar">
         <div class="date-chip" id="today"></div>
-      </header>
-
-      <section class="intro" aria-labelledby="intro-title">
-        <div>
-          <p class="section-kicker">Cierre rápido</p>
-          <h2 id="intro-title">Cuenta tu caja, sin cálculos manuales</h2>
-          <p>Ingresa las unidades. Los subtotales y el resumen se actualizan al instante.</p>
+        <div class="action-buttons">
+          <button class="text-button print-button" type="button" id="print-archive">Imprimir arqueo</button>
+          <button class="text-button" type="button" id="clear-all">Limpiar arqueo</button>
         </div>
-        <button class="text-button" type="button" id="clear-all">Limpiar arqueo</button>
-      </section>
+      </header>
 
       <section class="quick-total" aria-label="Total general">
         <span>Total general</span>
@@ -43,14 +33,14 @@
           </div>
 
           <div class="denomination-groups">
-            <section aria-labelledby="bills-heading">
+            <section class="cash-group bills-group" aria-labelledby="bills-heading">
               <div class="group-title">
                 <h3 id="bills-heading">Billetes</h3>
                 <strong id="bills-total">$0</strong>
               </div>
               <div class="money-list money-grid" id="bills-list"></div>
             </section>
-            <section aria-labelledby="coins-heading">
+            <section class="cash-group coins-group" aria-labelledby="coins-heading">
               <div class="group-title">
                 <h3 id="coins-heading">Monedas</h3>
                 <strong id="coins-total">$0</strong>
@@ -60,7 +50,8 @@
           </div>
         </section>
 
-        <section class="panel entries-panel" aria-labelledby="deposits-heading">
+        <div class="right-stack">
+        <section class="panel entries-panel deposits-panel" aria-labelledby="deposits-heading">
           <div class="panel-heading compact">
             <div>
               <p class="section-kicker">Por equipo</p>
@@ -70,18 +61,6 @@
           </div>
           <p class="helper">Registra el valor consignado por cada punto.</p>
           <div class="employee-list" id="deposits-list"></div>
-        </section>
-
-        <section class="panel entries-panel" aria-labelledby="sales-heading">
-          <div class="panel-heading compact">
-            <div>
-              <p class="section-kicker">Referencia del día</p>
-              <h2 id="sales-heading">Ventas</h2>
-            </div>
-            <strong class="panel-total" id="sales-total">$0</strong>
-          </div>
-          <p class="helper">Ingresa el total de ventas reportado por cada punto.</p>
-          <div class="employee-list" id="sales-list"></div>
         </section>
 
         <aside class="panel summary-panel" aria-labelledby="summary-heading">
@@ -96,16 +75,29 @@
             <div><dt>Monedas</dt><dd id="summary-coins">$0</dd></div>
             <div><dt>Efectivo</dt><dd id="summary-cash">$0</dd></div>
             <div><dt>Consignaciones</dt><dd id="summary-deposits">$0</dd></div>
-            <div><dt>Ventas</dt><dd id="summary-sales">$0</dd></div>
           </dl>
           <div class="grand-total">
             <span>Total general</span>
             <strong id="grand-total">$0</strong>
             <small>Efectivo + consignaciones</small>
           </div>
-          <p class="sales-note" id="sales-note">Ventas informadas: $0</p>
         </aside>
+        </div>
       </div>
+
+      <section class="print-sheet" id="print-sheet" hidden aria-labelledby="print-heading">
+        <div class="print-sheet-header">
+          <div><p class="section-kicker">Crispy Conos</p><h2 id="print-heading">Arqueo de caja</h2><p class="print-date" id="print-date"></p></div>
+          <div class="print-actions"><button type="button" class="text-button" id="close-print">Cerrar</button><button type="button" class="print-now" id="print-now">Imprimir</button></div>
+        </div>
+        <div class="print-summary-total"><span>Total general</span><strong id="print-grand-total">$0</strong></div>
+        <div class="print-grid">
+          <section class="print-section print-bills"><h3>Billetes <strong id="print-bills-total">$0</strong></h3><ul id="print-bills-list"></ul></section>
+          <section class="print-section print-coins"><h3>Monedas <strong id="print-coins-total">$0</strong></h3><ul id="print-coins-list"></ul></section>
+          <section class="print-section print-deposits"><h3>Consignaciones <strong id="print-deposits-total">$0</strong></h3><ul id="print-deposits-list"></ul></section>
+        </div>
+        <p class="print-cash-total">Efectivo: <strong id="print-cash-total">$0</strong></p>
+      </section>
     </main>
     <script src="app.js"></script>
   </body>

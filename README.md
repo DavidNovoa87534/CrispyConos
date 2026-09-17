@@ -9,8 +9,9 @@ Abre `index.html` en un navegador o publícalo como sitio estático (por ejemplo
 Incluye:
 
 - Conteo por unidad para billetes y monedas; los subtotales se calculan automáticamente.
-- Consignaciones y ventas para Crispy 1, 2, 3 y 4.
+- Consignaciones para Crispy 1, 2, 3 y 4.
 - Totales consolidados en tiempo real.
+- Vista de impresión/foto con los valores registrados, efectivo y consignaciones agrupados.
 - Validación de enteros iguales o mayores que cero.
 - Diseño táctil y adaptable a celular, tableta y escritorio.
 
