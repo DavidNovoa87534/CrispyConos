@@ -1,0 +1,6 @@
+// Copia este archivo como supabase-config.js y añade solo la Publishable key
+// de Settings > API > Project API keys. Esta clave es pública y usa RLS.
+window.CRISPY_SUPABASE = {
+  url: 'https://hbbehwkzzzofsagpweie.supabase.co',
+  publishableKey: ''
+};
