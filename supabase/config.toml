@@ -1,0 +1,7 @@
+project_id = "hbbehwkzzzofsagpweie"
+
+[functions.consignaciones-sync]
+verify_jwt = false
+
+[functions.consignaciones-dashboard]
+verify_jwt = true
