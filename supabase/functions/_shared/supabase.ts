@@ -3,7 +3,18 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 const url = Deno.env.get('SUPABASE_URL')!;
 const legacyServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
 const secretKeys = Deno.env.get('SUPABASE_SECRET_KEYS');
-const serviceKey = legacyServiceKey || (secretKeys ? JSON.parse(secretKeys).default : '');
+function getServiceKey() {
+  if (legacyServiceKey) return legacyServiceKey;
+  if (!secretKeys) return '';
+  try {
+    const keys = JSON.parse(secretKeys) as Record<string, string>;
+    return keys.default || Object.values(keys).find(value => typeof value === 'string' && value.startsWith('sb_secret_')) || '';
+  } catch {
+    return '';
+  }
+}
+const serviceKey = getServiceKey();
+if (!serviceKey) throw new Error('La Edge Function no recibió una clave de servicio de Supabase');
 
 export const admin = createClient(url, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
 

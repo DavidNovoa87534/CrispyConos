@@ -47,7 +47,8 @@ Deno.serve(async req => {
   try {
     await requireOperatorOrCron(req);
     const allowed = allowedSenders(); if (!allowed.length) throw new Error('Falta configurar BANCOLOMBIA_ALLOWED_SENDERS en los secretos de la Function');
-    const { data: state } = await admin.from('consignaciones_sync_state').select('last_sync_at').eq('id',true).single();
+    const { data: state, error: stateError } = await admin.from('consignaciones_sync_state').select('last_sync_at').eq('id',true).single();
+    if (stateError && stateError.code !== 'PGRST116') throw stateError;
     const after = Math.floor((state?.last_sync_at ? new Date(state.last_sync_at).getTime() : Date.now() - 1000*60*60*24*30) / 1000) - 300;
     const token = await accessToken(); const listed = await gmail(`/messages?q=${encodeURIComponent(`in:inbox after:${after}`)}&maxResults=100`, token);
     let inserted = 0;
@@ -61,10 +62,12 @@ Deno.serve(async req => {
       const { error } = await admin.from('consignaciones').insert({ gmail_message_id:message.id, gmail_thread_id:message.threadId, bank_reference:payment.reference, sender_name:payment.senderName, amount_cop:payment.amount, recipient_account_last4:payment.accountLast4, payment_key:payment.paymentKey, operation_at:payment.operationAt, received_at:payment.operationAt, gmail_internal_date:new Date(Number(message.internalDate)).toISOString(), raw_from:from });
       if (!error) inserted++; else if (error.code !== '23505') throw error;
     }
-    await admin.from('consignaciones_sync_state').update({ last_sync_at:new Date().toISOString(), last_error:null, last_gmail_history_id:listed.historyId || null, updated_at:new Date().toISOString() }).eq('id',true);
+    const { error: updateError } = await admin.from('consignaciones_sync_state').update({ last_sync_at:new Date().toISOString(), last_error:null, last_gmail_history_id:listed.historyId || null, updated_at:new Date().toISOString() }).eq('id',true);
+    if (updateError) throw updateError;
     return json({ ok:true, inserted, syncedAt:new Date().toISOString() });
   } catch (error) {
-    await admin.from('consignaciones_sync_state').update({ last_error:error.message, updated_at:new Date().toISOString() }).eq('id',true);
-    return json({ ok:false, error:error.message }, 400);
+    const message = error instanceof Error ? error.message : 'Error sincronizando consignaciones';
+    await admin.from('consignaciones_sync_state').update({ last_error:message, updated_at:new Date().toISOString() }).eq('id',true);
+    return json({ ok:false, error:message }, 400);
   }
 });

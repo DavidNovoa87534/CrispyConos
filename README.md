@@ -32,6 +32,7 @@ Los dos últimos no se usan si se prefiere sincronizar únicamente cuando la apl
    - `202612020001_consignaciones.sql`
    - `202612020002_bancolombia_exact_format.sql`
    - `202612020003_consignaciones_stats.sql`
+   - Si las tres anteriores ya se ejecutaron, ejecute ahora `202612020005_edge_function_permissions.sql` para corregir privilegios mínimos de las Edge Functions.
 2. Configure `BANCOLOMBIA_ALLOWED_SENDERS`. Las Functions usan los OAuth ya existentes `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET`.
 3. **Solo si desea Cron:** habilite primero `pg_cron` y `pg_net` en Database > Extensions. Después cree primero el Edge Function Secret `CRON_SYNC_SECRET` y los secretos Vault `project_url` y `crispy_cron_sync_secret` (mismo valor de `CRON_SYNC_SECRET`). Solo entonces ejecute `202612020004_schedule_gmail_sync.sql`.
 4. Despliegue las Functions en el proyecto `hbbehwkzzzofsagpweie`:
@@ -86,3 +87,7 @@ RLS está habilitado. Los usuarios anónimos no pueden consultar ni escribir con
 6. Revisar Edge Function Logs y Cron Jobs tras cinco minutos para confirmar la ejecución programada.
 
 No se ha ejecutado una conexión real a Gmail, una impresión POS ni una migración en producción desde este repositorio; esas pruebas requieren el acceso al proyecto Supabase e impresora.
+
+## Corrección de permisos Edge Functions
+
+`202612020005_edge_function_permissions.sql` otorga solamente a `service_role` los privilegios que usan las Functions: lectura de operadores, lectura/inserción de consignaciones, lectura/actualización de estado y ejecución de las dos RPC. No otorga acceso a `anon` ni permisos directos sobre Supabase Vault. Después de ejecutarla, vuelva a desplegar `consignaciones-dashboard` y `consignaciones-sync`.

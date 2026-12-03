@@ -25,6 +25,7 @@ Deno.serve(async req => {
     ]);
     if (historyResult.error) throw historyResult.error;
     if (statsResult.error) throw statsResult.error;
+    if (syncResult.error && syncResult.error.code !== 'PGRST116') throw syncResult.error;
 
     const totals = statsResult.data?.[0] || {
       total_today: 0,
